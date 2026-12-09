@@ -1,69 +1,156 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { EnginePreview } from "@/components/math/engine-preview";
+import { ModuleDirectory } from "@/components/modules/module-directory";
+import { Separator } from "@/components/ui/separator";
+import { MATH_MODULES } from "@/config/modules";
+import { siteConfig } from "@/config/site";
 
-export default function Home() {
+const ARCHITECTURE_LAYERS = [
+  {
+    path: "src/app",
+    role: "Next.js App Router pages, layouts, and server-first routes",
+  },
+  {
+    path: "src/features",
+    role: "Isolated domain logic and state models for all product modules",
+  },
+  {
+    path: "src/lib/math",
+    role: "Deterministic computation via Math.js, Nerdamer, and KaTeX",
+  },
+  {
+    path: "src/lib/supabase",
+    role: "PostgreSQL, Auth, and SSR cookie session management",
+  },
+  {
+    path: "src/components",
+    role: "Modular UI primitives (shadcn/ui) and shared layout components",
+  },
+  {
+    path: "src/config & src/types",
+    role: "Centralized module registry, strict TypeScript models, and env guards",
+  },
+] as const;
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="bg-white">
+      <section className="mx-auto max-w-6xl px-4 pt-16 pb-20 sm:px-6 sm:pt-24 sm:pb-24 lg:px-8">
+        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="space-y-6 lg:col-span-6">
+            <p className="text-xs font-semibold tracking-widest text-blue-900 uppercase">
+              Interactive Mathematics Platform
+            </p>
+            <h1 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-5xl sm:leading-[1.12]">
+              Mathematics made clear through visual rigor.
+            </h1>
+            <p className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              {siteConfig.description} Built for learners from secondary school
+              to university engineering.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <Link
+                href="#modules"
+                className="inline-flex h-10 items-center gap-2 rounded-md bg-blue-900 px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-blue-800"
+              >
+                Explore {MATH_MODULES.length} modules
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="#architecture"
+                className="inline-flex h-10 items-center rounded-md border border-slate-300 bg-white px-5 text-sm font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-50 hover:text-slate-950"
+              >
+                Review architecture
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <EnginePreview />
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-slate-200 bg-slate-50/50">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {siteConfig.philosophy.map((principle) => (
+              <div key={principle.title} className="space-y-2">
+                <div className="h-0.5 w-8 bg-blue-900" />
+                <h2 className="text-sm font-semibold text-slate-900">
+                  {principle.title}
+                </h2>
+                <p className="text-sm leading-relaxed text-slate-600">
+                  {principle.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="modules"
+        className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8"
+      >
+        <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="space-y-2">
+            <p className="text-xs font-semibold tracking-widest text-blue-900 uppercase">
+              Platform Scope
+            </p>
+            <h2 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+              Product Modules
+            </h2>
+          </div>
+          <p className="max-w-md text-sm text-slate-600">
+            Modular laboratories, audio/voice interfaces, and learning workflows
+            architected for incremental, verified delivery.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <ModuleDirectory />
+      </section>
+
+      <Separator className="mx-auto max-w-6xl" />
+
+      <section
+        id="architecture"
+        className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8"
+      >
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="space-y-3 lg:col-span-4">
+            <p className="text-xs font-semibold tracking-widest text-blue-900 uppercase">
+              Foundation
+            </p>
+            <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
+              Clean architectural separation
+            </h2>
+            <p className="text-sm leading-relaxed text-slate-600">
+              Mathematical computation, symbolic algebra, persistence, and
+              presentation layers are decoupled so each module stays testable
+              and server-first by default.
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
+            {ARCHITECTURE_LAYERS.map((layer) => (
+              <div
+                key={layer.path}
+                className="rounded-lg border border-slate-200 bg-slate-50/50 p-4"
+              >
+                <p className="font-mono text-xs font-semibold text-blue-900">
+                  {layer.path}
+                </p>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                  {layer.role}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
-      </main>
+      </section>
     </div>
   );
 }
